@@ -6,7 +6,7 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
 {
     public partial class AddProductForm : Form
     {
-        private readonly string filePath = Path.Combine(Application.StartupPath, "products.txt");
+        string fileName = "products.txt";
 
         public AddProductForm()
         {
@@ -17,141 +17,142 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
         {
             if (cmbType.SelectedIndex == -1)
             {
-                MessageBox.Show("Please select a product type first.", "Type Required",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please choose a product type first.");
                 return;
             }
 
-            gbTV.Enabled = cmbType.Text == "TV";
-            gbFridge.Enabled = cmbType.Text == "Fridge";
-            gbStove.Enabled = cmbType.Text == "Stove";
-        }
+            gbTV.Enabled = false;
+            gbFridge.Enabled = false;
+            gbStove.Enabled = false;
 
-        private bool ReadGeneral(out string id, out string brand, out string model, out double price)
-        {
-            id = txtID.Text.Trim();
-            brand = txtBrand.Text.Trim();
-            model = txtModel.Text.Trim();
-            price = 0;
-
-            if (id == "" || brand == "" || model == "")
+            if (cmbType.Text == "TV")
             {
-                MessageBox.Show("Please fill in ID, Brand and Model.", "Missing Data",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
+                gbTV.Enabled = true;
             }
-
-            if (!double.TryParse(txtPrice.Text, out price) || price <= 0)
+            else if (cmbType.Text == "Fridge")
             {
-                MessageBox.Show("Please enter a valid price.", "Invalid Price",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
+                gbFridge.Enabled = true;
             }
-
-            return true;
+            else
+            {
+                gbStove.Enabled = true;
+            }
         }
 
         private void btnAddTV_Click(object sender, EventArgs e)
         {
-            string id, brand, model;
+            if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "")
+            {
+                MessageBox.Show("Please fill in ID, Brand and Model.");
+                return;
+            }
+
             double price;
-            if (!ReadGeneral(out id, out brand, out model, out price)) return;
-
-            int size, responseTime;
-            if (!int.TryParse(txtSize.Text, out size) || size <= 0)
+            if (!double.TryParse(txtPrice.Text, out price))
             {
-                MessageBox.Show("Please enter a valid TV size.", "Invalid Size",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Price must be a number.");
                 return;
             }
 
-            if (!int.TryParse(txtResponseTime.Text, out responseTime) || responseTime <= 0)
+            int size;
+            if (!int.TryParse(txtSize.Text, out size))
             {
-                MessageBox.Show("Please enter a valid response time.", "Invalid Response Time",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Size must be a number.");
                 return;
             }
 
-            TV tv = new TV(id, brand, model, price, size, responseTime, chkSmart.Checked);
-            SaveProduct("TV | " + tv.Showinfo());
+            int responseTime;
+            if (!int.TryParse(txtResponseTime.Text, out responseTime))
+            {
+                MessageBox.Show("Response time must be a number.");
+                return;
+            }
 
-            MessageBox.Show("TV added successfully!", "Success",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            TV tv = new TV(txtID.Text, txtBrand.Text, txtModel.Text, price, size, responseTime, chkSmart.Checked);
+            Save("TV | " + tv.Showinfo());
+
+            MessageBox.Show("TV added successfully!");
         }
 
         private void btnAddFridge_Click(object sender, EventArgs e)
         {
-            string id, brand, model;
+            if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "")
+            {
+                MessageBox.Show("Please fill in ID, Brand and Model.");
+                return;
+            }
+
             double price;
-            if (!ReadGeneral(out id, out brand, out model, out price)) return;
-
-            double capacity, noise;
-            if (!double.TryParse(txtCapacity.Text, out capacity) || capacity <= 0)
+            if (!double.TryParse(txtPrice.Text, out price))
             {
-                MessageBox.Show("Please enter a valid fridge capacity.", "Invalid Capacity",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Price must be a number.");
                 return;
             }
 
-            string electricity = txtElectricity.Text.Trim();
-            if (electricity == "")
+            double capacity;
+            if (!double.TryParse(txtCapacity.Text, out capacity))
             {
-                MessageBox.Show("Please enter the electricity class.", "Missing Data",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Capacity must be a number.");
                 return;
             }
 
-            if (!double.TryParse(txtNoise.Text, out noise) || noise < 0)
+            if (txtElectricity.Text == "")
             {
-                MessageBox.Show("Please enter a valid noise level.", "Invalid Noise",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please fill in the electricity class.");
                 return;
             }
 
-            Fridge fridge = new Fridge(id, brand, model, price, capacity, electricity, noise);
-            SaveProduct("Fridge | " + fridge.Showinfo());
+            double noise;
+            if (!double.TryParse(txtNoise.Text, out noise))
+            {
+                MessageBox.Show("Noise must be a number.");
+                return;
+            }
 
-            MessageBox.Show("Fridge added successfully!", "Success",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Fridge fridge = new Fridge(txtID.Text, txtBrand.Text, txtModel.Text, price, capacity, txtElectricity.Text, noise);
+            Save("Fridge | " + fridge.Showinfo());
+
+            MessageBox.Show("Fridge added successfully!");
         }
 
         private void btnAddStove_Click(object sender, EventArgs e)
         {
-            string id, brand, model;
-            double price;
-            if (!ReadGeneral(out id, out brand, out model, out price)) return;
-
-            int heaters;
-            if (!int.TryParse(txtHeaters.Text, out heaters) || heaters <= 0)
+            if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "")
             {
-                MessageBox.Show("Please enter a valid number of heaters.", "Invalid Heaters",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please fill in ID, Brand and Model.");
                 return;
             }
 
-            Stove stove = new Stove(id, brand, model, price, heaters, chkOven.Checked, chkGas.Checked);
-            SaveProduct("Stove | " + stove.Showinfo());
+            double price;
+            if (!double.TryParse(txtPrice.Text, out price))
+            {
+                MessageBox.Show("Price must be a number.");
+                return;
+            }
 
-            MessageBox.Show("Stove added successfully!", "Success",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            int heaters;
+            if (!int.TryParse(txtHeaters.Text, out heaters))
+            {
+                MessageBox.Show("Number of heaters must be a number.");
+                return;
+            }
+
+            Stove stove = new Stove(txtID.Text, txtBrand.Text, txtModel.Text, price, heaters, chkOven.Checked, chkGas.Checked);
+            Save("Stove | " + stove.Showinfo());
+
+            MessageBox.Show("Stove added successfully!");
         }
 
-        private void SaveProduct(string info)
+        private void Save(string line)
         {
-            try
-            {
-                File.AppendAllText(filePath, info + Environment.NewLine);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("The product could not be saved: " + ex.Message, "Save Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            StreamWriter writer = new StreamWriter(fileName, true);
+            writer.WriteLine(line);
+            writer.Close();
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 }
