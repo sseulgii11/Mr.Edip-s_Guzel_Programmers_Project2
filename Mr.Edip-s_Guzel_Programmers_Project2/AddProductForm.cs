@@ -6,21 +6,14 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
 {
     public partial class AddProductForm : Form
     {
-        string fileName = "products.txt";
-
         public AddProductForm()
         {
             InitializeComponent();
         }
 
+        // Task 5: open only the section we picked
         private void btnProceed_Click(object sender, EventArgs e)
         {
-            if (cmbType.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please choose a product type first.");
-                return;
-            }
-
             gbTV.Enabled = false;
             gbFridge.Enabled = false;
             gbStove.Enabled = false;
@@ -33,79 +26,61 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             {
                 gbFridge.Enabled = true;
             }
-            else
+            else if (cmbType.Text == "Stove")
             {
                 gbStove.Enabled = true;
             }
+            else
+            {
+                MessageBox.Show("Please choose a product type first.");
+            }
         }
 
+        // Task 6: save TV
         private void btnAddTV_Click(object sender, EventArgs e)
         {
+            double price = 0;
+            int size = 0;
+            int response = 0;
+
             if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "")
             {
-                MessageBox.Show("Please fill in ID, Brand and Model.");
+                MessageBox.Show("Please fill ID, Brand and Model.");
                 return;
             }
 
-            double price;
-            if (!double.TryParse(txtPrice.Text, out price))
+            if (!double.TryParse(txtPrice.Text, out price) ||
+                !int.TryParse(txtSize.Text, out size) ||
+                !int.TryParse(txtResponseTime.Text, out response))
             {
-                MessageBox.Show("Price must be a number.");
+                MessageBox.Show("Please type numbers in the TV fields.");
                 return;
             }
 
-            int size;
-            if (!int.TryParse(txtSize.Text, out size))
-            {
-                MessageBox.Show("Size must be a number.");
-                return;
-            }
-
-            int responseTime;
-            if (!int.TryParse(txtResponseTime.Text, out responseTime))
-            {
-                MessageBox.Show("Response time must be a number.");
-                return;
-            }
-
-            TV tv = new TV(txtID.Text, txtBrand.Text, txtModel.Text, price, size, responseTime, chkSmart.Checked);
+            TV tv = new TV(txtID.Text, txtBrand.Text, txtModel.Text, price, size, response, chkSmart.Checked);
             Save("TV | " + tv.Showinfo());
 
             MessageBox.Show("TV added successfully!");
         }
 
+        // Task 6: save Fridge
         private void btnAddFridge_Click(object sender, EventArgs e)
         {
-            if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "")
+            double price = 0;
+            double capacity = 0;
+            double noise = 0;
+
+            if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "" || txtElectricity.Text == "")
             {
-                MessageBox.Show("Please fill in ID, Brand and Model.");
+                MessageBox.Show("Please fill all the fields.");
                 return;
             }
 
-            double price;
-            if (!double.TryParse(txtPrice.Text, out price))
+            if (!double.TryParse(txtPrice.Text, out price) ||
+                !double.TryParse(txtCapacity.Text, out capacity) ||
+                !double.TryParse(txtNoise.Text, out noise))
             {
-                MessageBox.Show("Price must be a number.");
-                return;
-            }
-
-            double capacity;
-            if (!double.TryParse(txtCapacity.Text, out capacity))
-            {
-                MessageBox.Show("Capacity must be a number.");
-                return;
-            }
-
-            if (txtElectricity.Text == "")
-            {
-                MessageBox.Show("Please fill in the electricity class.");
-                return;
-            }
-
-            double noise;
-            if (!double.TryParse(txtNoise.Text, out noise))
-            {
-                MessageBox.Show("Noise must be a number.");
+                MessageBox.Show("Please type numbers in the fridge fields.");
                 return;
             }
 
@@ -115,25 +90,21 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             MessageBox.Show("Fridge added successfully!");
         }
 
+        // Task 6: save Stove
         private void btnAddStove_Click(object sender, EventArgs e)
         {
+            double price = 0;
+            int heaters = 0;
+
             if (txtID.Text == "" || txtBrand.Text == "" || txtModel.Text == "")
             {
-                MessageBox.Show("Please fill in ID, Brand and Model.");
+                MessageBox.Show("Please fill ID, Brand and Model.");
                 return;
             }
 
-            double price;
-            if (!double.TryParse(txtPrice.Text, out price))
+            if (!double.TryParse(txtPrice.Text, out price) || !int.TryParse(txtHeaters.Text, out heaters))
             {
-                MessageBox.Show("Price must be a number.");
-                return;
-            }
-
-            int heaters;
-            if (!int.TryParse(txtHeaters.Text, out heaters))
-            {
-                MessageBox.Show("Number of heaters must be a number.");
+                MessageBox.Show("Please type numbers in the stove fields.");
                 return;
             }
 
@@ -143,13 +114,15 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             MessageBox.Show("Stove added successfully!");
         }
 
-        private void Save(string line)
+        // write one line to the file
+        private void Save(string text)
         {
-            StreamWriter writer = new StreamWriter(fileName, true);
-            writer.WriteLine(line);
-            writer.Close();
+            StreamWriter file = new StreamWriter("products.txt", true);
+            file.WriteLine(text);
+            file.Close();
         }
 
+        // back to menu
         private void btnBack_Click(object sender, EventArgs e)
         {
             Close();
