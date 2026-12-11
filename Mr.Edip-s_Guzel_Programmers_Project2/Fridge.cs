@@ -25,6 +25,11 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             this.electricity = electricity;
             this.noise = noise;
         }
+
+        public override string Showinfo()
+        {
+            return base.Showinfo() + ", capacity: " + capacity + ", electricity: " + electricity + ", noise: " + noise;
+        }
        
     }
 }

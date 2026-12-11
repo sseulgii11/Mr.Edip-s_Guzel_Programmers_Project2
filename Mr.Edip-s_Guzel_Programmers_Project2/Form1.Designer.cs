@@ -76,6 +76,7 @@
             this.btnAddProducts.TabIndex = 8;
             this.btnAddProducts.Text = "Add Products";
             this.btnAddProducts.UseVisualStyleBackColor = true;
+            this.btnAddProducts.Click += new System.EventHandler(this.btnAddProducts_Click);
             // 
             // label2
             // 

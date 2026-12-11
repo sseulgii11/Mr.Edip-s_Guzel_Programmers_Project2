@@ -22,7 +22,7 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
         public TV(string id, string brand, string model, double price, int size, int responseTime, bool smart) : base(id, brand, model, price)
         {
             this.size = size;
-                this.respondtime = respondtime;
+                this.respondtime = responseTime;
                 this.smart = smart;
             }
 

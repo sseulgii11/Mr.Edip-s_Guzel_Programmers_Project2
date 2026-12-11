@@ -16,5 +16,11 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
         {
             InitializeComponent();
         }
+
+        private void btnAddProducts_Click(object sender, EventArgs e)
+        {
+            AddProductForm form = new AddProductForm();
+            form.ShowDialog();
+        }
     }
 }
