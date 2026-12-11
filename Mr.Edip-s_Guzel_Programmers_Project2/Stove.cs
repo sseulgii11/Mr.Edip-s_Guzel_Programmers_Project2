@@ -25,5 +25,10 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             this.gas = gas;
         }
 
+        public override string Showinfo()
+        {
+            return base.Showinfo() + ", heaters: " + numberofheaters + ", oven: " + oven + ", gas: " + gas;
+        }
+
     }
 }
