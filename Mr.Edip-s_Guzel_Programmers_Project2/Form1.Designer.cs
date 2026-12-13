@@ -56,6 +56,7 @@
             this.btnExitF1.TabIndex = 10;
             this.btnExitF1.Text = "EXIT";
             this.btnExitF1.UseVisualStyleBackColor = true;
+            this.btnExitF1.Click += new System.EventHandler(this.btnExitF1_Click);
             // 
             // btnSeeProducts
             // 
@@ -66,6 +67,7 @@
             this.btnSeeProducts.TabIndex = 9;
             this.btnSeeProducts.Text = "See Products";
             this.btnSeeProducts.UseVisualStyleBackColor = true;
+            this.btnSeeProducts.Click += new System.EventHandler(this.btnSeeProducts_Click);
             // 
             // btnAddProducts
             // 
@@ -129,4 +131,3 @@
         private System.Windows.Forms.Label label1;
     }
 }
-
