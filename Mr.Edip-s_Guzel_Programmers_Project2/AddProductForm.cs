@@ -55,7 +55,6 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
         {
             string id, brand, model;
             double price;
-            if (!ReadGeneral(out id, out brand, out model, out price)) return;
 
             int size, responseTime;
             if (!int.TryParse(txtSize.Text, out size) || size <= 0)
@@ -73,7 +72,6 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             }
 
             TV tv = new TV(id, brand, model, price, size, responseTime, chkSmart.Checked);
-            SaveProduct("TV | " + tv.Showinfo());
 
             MessageBox.Show("TV added successfully!", "Success",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -83,7 +81,6 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
         {
             string id, brand, model;
             double price;
-            if (!ReadGeneral(out id, out brand, out model, out price)) return;
 
             double capacity, noise;
             if (!double.TryParse(txtCapacity.Text, out capacity) || capacity <= 0)
@@ -144,8 +141,13 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             }
             catch (Exception ex)
             {
-                MessageBox.Show("The product could not be saved: " + ex.Message, "Save Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "The product could not be saved: " + ex.Message,
+                    "Save Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
             }
         }
 
