@@ -22,5 +22,22 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
             AddProductForm form = new AddProductForm();
             form.ShowDialog();
         }
+
+        private void btnSeeProducts_Click(object sender, EventArgs e)
+        {
+            SeeProductsForm form = new SeeProductsForm();
+            form.ShowDialog();
+        }
+
+        private void btnExitF1_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Are you sure you want to exit?", "Exit",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
     }
 }
