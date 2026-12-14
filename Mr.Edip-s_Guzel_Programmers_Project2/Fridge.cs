@@ -28,7 +28,10 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
 
         public override string Showinfo()
         {
-            return base.Showinfo() + ", capacity: " + capacity + ", electricity: " + electricity + ", noise: " + noise;
+           return base.Showinfo() + Environment.NewLine +
+           "Capacity: " + capacity + Environment.NewLine +
+           "Electricity: " + electricity + Environment.NewLine +
+           "Noise: " + noise;
         }
        
     }

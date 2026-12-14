@@ -33,7 +33,11 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
 
         public virtual string Showinfo()
         {
-            return $"ID: {ID}, Brand: {Brand}, Model: {Model}, Price: {price}";
+           return 
+           "ID: " + ID + Environment.NewLine +
+           "Brand: " + Brand + Environment.NewLine +
+           "Model: " + Model + Environment.NewLine +
+           "Price: " + price;
         }
 
     }
