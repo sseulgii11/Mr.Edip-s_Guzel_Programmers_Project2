@@ -28,7 +28,10 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
 
             public override string Showinfo()
         {
-            return base.Showinfo() + ", size: " + size + ", responseTime: " + respondtime + ", smart: " + smart;
+           return base.Showinfo() + Environment.NewLine +
+           "Size: " + size + Environment.NewLine +
+           "Response Time: " + respondtime + Environment.NewLine +
+           "Smart: " + smart;
         }
     }
 }
