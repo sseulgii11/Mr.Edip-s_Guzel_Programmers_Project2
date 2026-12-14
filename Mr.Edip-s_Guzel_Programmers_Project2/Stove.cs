@@ -27,7 +27,10 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
 
         public override string Showinfo()
         {
-            return base.Showinfo() + ", heaters: " + numberofheaters + ", oven: " + oven + ", gas: " + gas;
+           return base.Showinfo() + Environment.NewLine +
+           "Number of Heaters: " + numberofheaters + Environment.NewLine +
+           "Oven: " + oven + Environment.NewLine +
+           "Gas: " + gas;
         }
 
     }
