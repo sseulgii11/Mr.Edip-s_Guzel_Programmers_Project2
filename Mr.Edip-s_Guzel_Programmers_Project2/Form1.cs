@@ -15,6 +15,26 @@ namespace Mr.Edip_s_Guzel_Programmers_Project2
         public Form1()
         {
             InitializeComponent();
+            CenterControls();
+        }
+
+        private void Form1_Resize(object sender, EventArgs e)
+        {
+            CenterControls();
+        }
+
+        private void CenterControls()
+        {
+            int x = ClientSize.Width / 2;
+
+            label1.Left = x - label1.Width / 2;
+            label2.Left = x - label2.Width / 2;
+            label3.Left = x - label3.Width / 2;
+
+            int left = x - btnAddProducts.Width / 2;
+            btnAddProducts.Left = left;
+            btnSeeProducts.Left = left;
+            btnExitF1.Left = left;
         }
 
         private void btnAddProducts_Click(object sender, EventArgs e)
